@@ -83,8 +83,9 @@ def run_train(train_data_file, dev_data_file):
     print("1. load config and dict")
     vocab_file = open(config.data_path + "vocab.txt", "r", encoding="utf-8")
     vocab_list = [word.strip() for word in vocab_file]
+    
     if not os.path.exists(config.data_path + "emb_word.txt"):
-        emb_file = "D:/emb/glove.6B/glove.6B.300d.txt"
+        emb_file = "./emb/glove.6B.300d.txt"
         embeddings = read_emb(emb_file, vocab_list)
         emb_write = open(config.data_path + "/emb_word.txt", "w", encoding="utf-8")
         for emb in embeddings:
@@ -93,10 +94,12 @@ def run_train(train_data_file, dev_data_file):
     else:
         embedding_file = open(config.data_path + "emb_word.txt", "r", encoding="utf-8")
         embeddings = [emb.strip() for emb in embedding_file]
+    
+    # embedding
     embedding_word, vocab = process_emb(embeddings, emb_dim=config.emb_dim)
 
     idx2intent, intent2idx = lord_label_dict(config.data_path + "intent_label.txt")
-    idx2slot, slot2idx = lord_label_dict(config.data_path + "slot_label.txt")
+    idx2slot, slot2idx = lord_label_dict(config.data_path + "slot_label.txt")   
     n_slot_tag = len(idx2slot.items())
     n_intent_class = len(idx2intent.items())
 

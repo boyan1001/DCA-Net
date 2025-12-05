@@ -2,10 +2,10 @@ import os
 
 root_dir = os.path.expanduser("~")
 # path
-data_path = "./data/atis/"
+data_path = "./data/slurp/"
 vocab_path = data_path + "vocab.txt"
 model_save_dir = "./ckpt/"
-model_path = "atis_model.bin"
+model_path = "snips_model.bin"
 
 # model hyperparameters
 hidden_dim = 128
